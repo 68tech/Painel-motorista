@@ -71,7 +71,6 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    /* Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -141,15 +140,14 @@
       padding: 1px 5px;
       border-radius: 10px;
       line-height: 1.2;
+      cursor: pointer;
     }
 
-    /* Profile Header on Main Menu */
     .profile-hero {
       display: flex;
       align-items: center;
       gap: 14px;
       padding: 6px 20px 14px;
-      cursor: pointer;
     }
 
     .avatar-wrap {
@@ -161,6 +159,7 @@
       flex-shrink: 0;
       border: 2px solid #f2f3f5;
       position: relative;
+      cursor: pointer;
     }
 
     .avatar-wrap img, .avatar-wrap svg {
@@ -175,6 +174,7 @@
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.2;
+      cursor: pointer;
     }
 
     .rating-pill {
@@ -188,9 +188,9 @@
       padding: 3px 9px;
       border-radius: 12px;
       margin-top: 4px;
+      cursor: pointer;
     }
 
-    /* Mode Tabs (Corridas / Entregas) */
     .mode-tabs {
       display: flex;
       gap: 24px;
@@ -225,7 +225,6 @@
       border-radius: 3px 3px 0 0;
     }
 
-    /* Acceptance / Completion Card */
     .metrics-card {
       margin: 16px 16px 12px;
       background: #ffffff;
@@ -235,12 +234,12 @@
       grid-template-columns: 1fr 1fr;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
       border: 1px solid #f1f2f5;
-      cursor: pointer;
     }
 
     .metric-col {
       text-align: center;
       position: relative;
+      cursor: pointer;
     }
 
     .metric-col:first-child {
@@ -259,7 +258,6 @@
       color: var(--text-primary);
     }
 
-    /* Phase Banner */
     .phase-banner {
       margin: 0 16px 14px;
       background: var(--peach-bg);
@@ -278,6 +276,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
     }
 
     .phase-sub {
@@ -314,7 +313,6 @@
       right: 2px;
     }
 
-    /* Menu List */
     .menu-list {
       padding: 4px 16px 24px;
       display: flex;
@@ -365,7 +363,6 @@
       color: var(--text-muted);
     }
 
-    /* Seus Ganhos Screen */
     .sub-tabs-top {
       display: flex;
       gap: 24px;
@@ -426,19 +423,26 @@
       font-weight: 700;
     }
 
-    .date-selector-btn {
+    .date-selector-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       margin: 4px auto 12px;
+    }
+
+    .date-selector-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       background: transparent;
       border: none;
       font-size: 14.5px;
       font-weight: 600;
       color: var(--text-primary);
       cursor: pointer;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 8px;
     }
 
@@ -465,6 +469,7 @@
       color: var(--text-primary);
       letter-spacing: -0.5px;
       margin-bottom: 14px;
+      cursor: pointer;
     }
 
     .split-row {
@@ -476,6 +481,10 @@
 
     .split-col:first-child {
       border-right: 1px solid #eceef2;
+    }
+
+    .split-col {
+      cursor: pointer;
     }
 
     .split-val {
@@ -490,7 +499,6 @@
       margin-top: 2px;
     }
 
-    /* Bar Chart for Semanais */
     .chart-wrap {
       margin-top: 20px;
       padding-top: 6px;
@@ -511,6 +519,7 @@
       align-items: center;
       justify-content: flex-end;
       height: 100%;
+      cursor: pointer;
     }
 
     .bar-val {
@@ -526,7 +535,7 @@
       background: var(--navy-bar);
       border-radius: 4px 4px 0 0;
       min-height: 2px;
-      transition: height 0.25s ease;
+      transition: height 0.2s ease;
     }
 
     .bar-fill.zero {
@@ -566,6 +575,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      cursor: pointer;
     }
 
     .btn-history {
@@ -587,6 +597,10 @@
       text-align: center;
       gap: 6px;
       margin: 8px 0 14px;
+    }
+
+    .kpi-col {
+      cursor: pointer;
     }
 
     .kpi-val {
@@ -621,7 +635,6 @@
       color: var(--text-primary);
     }
 
-    /* Profile Details Screen */
     .profile-card-box {
       background: #f7f8fa;
       margin: 12px 16px;
@@ -679,7 +692,6 @@
       color: var(--text-primary);
     }
 
-    /* Vehicle Screen */
     .vehicle-hero {
       background: #f7f8fa;
       margin: 12px 16px;
@@ -695,6 +707,7 @@
       border-radius: 8px;
       overflow: hidden;
       background: #fff;
+      cursor: pointer;
     }
 
     .plate-top {
@@ -713,7 +726,6 @@
       letter-spacing: 1.5px;
     }
 
-    /* Generic Subscreen Card */
     .sub-card {
       margin: 12px 16px;
       background: #f7f8fa;
@@ -741,28 +753,10 @@
       pointer-events: none;
     }
 
-    /* Floating Discrete Edit Button & Modal */
-    .edit-fab {
-      position: fixed;
-      bottom: calc(16px + var(--safe-bottom));
-      right: 16px;
-      background: rgba(26, 27, 30, 0.85);
-      color: #fff;
-      border: none;
-      border-radius: 20px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      z-index: 50;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -777,7 +771,7 @@
       background: #ffffff;
       width: 100%;
       max-width: 430px;
-      max-height: 88vh;
+      max-height: 85vh;
       border-radius: 22px 22px 0 0;
       padding: 18px 18px calc(24px + var(--safe-bottom));
       overflow-y: auto;
@@ -787,83 +781,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      position: sticky;
-      top: 0;
-      background: #fff;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #f0f0f2;
+      margin-bottom: 12px;
     }
 
     .modal-title {
       font-size: 17px;
       font-weight: 700;
-    }
-
-    .form-section-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ff8800;
-      text-transform: uppercase;
-      margin: 14px 0 8px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-
-    .form-group.full {
-      grid-column: span 2;
-    }
-
-    .form-group label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .form-group input, .form-group select {
-      border: 1px solid #d8dade;
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 14px;
-      color: var(--text-primary);
-      background: #fff;
-    }
-
-    .btn-save {
-      width: 100%;
-      background: var(--yellow-main);
-      color: #1a1b1e;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-
-    .btn-reset {
-      width: 100%;
-      background: #f2f3f5;
-      color: #d93025;
-      border: none;
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
     }
 
     .date-option {
@@ -884,18 +807,41 @@
       font-weight: 700;
       color: #d98200;
     }
+
+    .inline-edit-input {
+      width: 100%;
+      border: 1.5px solid #1a1b1e;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .btn-save {
+      width: 100%;
+      background: var(--yellow-main);
+      color: #1a1b1e;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
+  <input type="file" id="avatar-file-input" accept="image/*" style="display:none" />
+
   <div class="app-shell">
-    <!-- SCREEN 1: MAIN DRIVER DASHBOARD -->
     <section id="screen-home" class="screen active">
       <div class="top-bar">
         <div class="top-bar-left">
           <button class="btn-back" onclick="openScreen('screen-home')" aria-label="Voltar">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <!-- Logo 99 -->
           <svg width="32" height="32" viewBox="0 0 100 100" aria-label="Logo 99">
             <defs>
               <linearGradient id="g99" x1="0" y1="0" x2="1" y2="1">
@@ -909,21 +855,21 @@
           </svg>
         </div>
         <div class="top-bar-right">
-          <button class="bell-btn" onclick="openScreen('screen-notifications')" aria-label="Notificações">
+          <div class="bell-btn" onclick="openScreen('screen-notifications')" aria-label="Notificações">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
               <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
             </svg>
-            <span class="bell-badge" id="ui-notif-badge">99+</span>
-          </button>
+            <span class="bell-badge" id="ui-notif-badge" onclick="event.stopPropagation(); quickEdit('notifBadge', 'Notificações (badge)')">99+</span>
+          </div>
         </div>
       </div>
 
-      <div class="profile-hero" onclick="openScreen('screen-profile')">
-        <div class="avatar-wrap" id="ui-avatar-home"></div>
+      <div class="profile-hero">
+        <div class="avatar-wrap" id="ui-avatar-home" onclick="triggerAvatarUpload()" title="Toque para trocar a foto"></div>
         <div class="hero-info">
-          <h1 id="ui-driver-name">Gabriel</h1>
-          <div class="rating-pill">★ <span id="ui-driver-rating">4,96</span></div>
+          <h1 id="ui-driver-name" onclick="quickEdit('name', 'Nome do motorista')">Gabriel</h1>
+          <div class="rating-pill" onclick="quickEdit('rating', 'Avaliação')">★ <span id="ui-driver-rating">4,96</span></div>
         </div>
       </div>
 
@@ -932,12 +878,12 @@
         <button class="mode-tab" data-home-tab="entregas" onclick="switchHomeTab('entregas')">Entregas</button>
       </div>
 
-      <div class="metrics-card" onclick="openScreen('screen-profile')">
-        <div class="metric-col">
+      <div class="metrics-card">
+        <div class="metric-col" onclick="quickEdit('acceptRate', 'Taxa de Aceitação')">
           <div class="metric-label">Taxa de Aceitação</div>
           <div class="metric-val" id="ui-accept-rate">51%</div>
         </div>
-        <div class="metric-col">
+        <div class="metric-col" onclick="quickEdit('finishRate', 'Taxa de Finalização')">
           <div class="metric-label">Taxa de Finalização</div>
           <div class="metric-val" id="ui-finish-rate">79%</div>
         </div>
@@ -945,7 +891,7 @@
 
       <div class="phase-banner">
         <div>
-          <div class="phase-title"><span id="ui-phase-title">Moto · Fase 2</span> ◈</div>
+          <div class="phase-title" onclick="quickEdit('phase', 'Fase / Nível')"><span id="ui-phase-title">Moto · Fase 2</span> ◈</div>
           <div class="phase-sub">Aproveite as vantagens</div>
         </div>
         <button class="btn-advantages" onclick="openScreen('screen-rewards')">
@@ -1047,7 +993,6 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: SEUS GANHOS -->
     <section id="screen-earnings" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
@@ -1070,71 +1015,70 @@
         <button class="period-btn" data-period="mensais" onclick="switchPeriod('mensais')">Mensais</button>
       </div>
 
-      <button class="date-selector-btn" onclick="openDateModal()">
-        <span id="ui-period-label">14 dez - 20 dez</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
-      </button>
+      <div class="date-selector-row">
+        <button class="date-selector-btn" onclick="openDateModal()">
+          <span id="ui-period-label">14 dez - 20 dez</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <button class="date-selector-btn" onclick="quickEditPeriodField('label', 'Período / Data')" title="Editar texto da data" style="font-size:12px;color:var(--text-muted);">✎</button>
+      </div>
 
       <div class="earnings-body">
-        <!-- Main Summary Card -->
         <div class="e-card">
-          <div class="total-big" id="ui-e-total">R$191,71</div>
+          <div class="total-big" id="ui-e-total" onclick="quickEditPeriodField('total', 'Total de ganhos')">R$191,71</div>
           <div class="split-row">
-            <div class="split-col">
+            <div class="split-col" onclick="quickEditPeriodField('cash', 'Ganhos pagos em dinheiro')">
               <div class="split-val" id="ui-e-cash">R$96,34</div>
               <div class="split-lbl">Ganhos pagos em dinheiro</div>
             </div>
-            <div class="split-col">
+            <div class="split-col" onclick="quickEditPeriodField('app', 'Ganhos pagos no app')">
               <div class="split-val" id="ui-e-app">R$95,37</div>
               <div class="split-lbl">Ganhos pagos no app</div>
             </div>
           </div>
 
-          <!-- Bar chart (shown on Semanais) -->
           <div class="chart-wrap" id="ui-weekly-chart">
             <div class="chart-bars" id="ui-chart-bars"></div>
           </div>
         </div>
 
-        <!-- Detalhamento de ganhos -->
         <div class="e-card">
           <div class="card-sec-title">Detalhamento de ganhos</div>
           <div class="detail-row">
             <span class="detail-lbl">Valor da solicitação</span>
-            <span class="detail-val"><span id="ui-e-req">R$192,84</span> ›</span>
+            <span class="detail-val" onclick="quickEditPeriodField('req', 'Valor da solicitação')"><span id="ui-e-req">R$192,84</span> ›</span>
           </div>
           <div class="detail-row">
             <span class="detail-lbl">Recompensa</span>
-            <span class="detail-val"><span id="ui-e-reward">R$6,86</span> ›</span>
+            <span class="detail-val" onclick="quickEditPeriodField('reward', 'Recompensa')"><span id="ui-e-reward">R$6,86</span> ›</span>
           </div>
           <div class="detail-row">
             <span class="detail-lbl">Gorjeta</span>
-            <span class="detail-val"><span id="ui-e-tip">R$0,00</span> ›</span>
+            <span class="detail-val" onclick="quickEditPeriodField('tip', 'Gorjeta')"><span id="ui-e-tip">R$0,00</span> ›</span>
           </div>
           <div class="detail-row">
             <span class="detail-lbl">Compensação</span>
-            <span class="detail-val"><span id="ui-e-comp">R$0,00</span> ›</span>
+            <span class="detail-val" onclick="quickEditPeriodField('comp', 'Compensação')"><span id="ui-e-comp">R$0,00</span> ›</span>
           </div>
           <div class="detail-row">
             <span class="detail-lbl">Outro</span>
-            <span class="detail-val"><span id="ui-e-other">-R$7,99</span> ›</span>
+            <span class="detail-val" onclick="quickEditPeriodField('other', 'Outro')"><span id="ui-e-other">-R$7,99</span> ›</span>
           </div>
           <button class="btn-history" onclick="openScreen('screen-history')">Histórico de solicitações</button>
         </div>
 
-        <!-- Painel de ganhos -->
         <div class="e-card">
           <div class="card-sec-title">Painel de ganhos</div>
           <div class="kpi-grid">
-            <div>
+            <div class="kpi-col" onclick="quickEditPeriodField('km', 'Ganhos por km')">
               <div class="kpi-val" id="ui-e-km">R$1,19</div>
               <div class="kpi-lbl">Ganhos por km</div>
             </div>
-            <div>
+            <div class="kpi-col" onclick="quickEditPeriodField('perReq', 'Ganhos por solicitação')">
               <div class="kpi-val" id="ui-e-per-req">R$9,13</div>
               <div class="kpi-lbl">Ganhos por solicitação</div>
             </div>
-            <div>
+            <div class="kpi-col" onclick="quickEditPeriodField('count', 'Solicitações')">
               <div class="kpi-val" id="ui-e-count">21</div>
               <div class="kpi-lbl">Solicitações</div>
             </div>
@@ -1145,7 +1089,6 @@
           </div>
         </div>
 
-        <!-- Demonstrativo -->
         <div class="e-card" onclick="openScreen('screen-history')" style="cursor:pointer;">
           <div class="statement-row">
             <div style="display:flex;align-items:center;gap:10px;">
@@ -1158,7 +1101,6 @@
       </div>
     </section>
 
-    <!-- SCREEN 3: PERFIL PÚBLICO E AVALIAÇÕES -->
     <section id="screen-profile" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
@@ -1169,11 +1111,11 @@
         </div>
       </div>
 
-      <div class="profile-hero" style="cursor:default;">
-        <div class="avatar-wrap" id="ui-avatar-profile" style="width:68px;height:68px;"></div>
+      <div class="profile-hero">
+        <div class="avatar-wrap" id="ui-avatar-profile" onclick="triggerAvatarUpload()" style="width:68px;height:68px;"></div>
         <div class="hero-info">
-          <h1 id="ui-profile-fullname">Gabriel Silva Carneiro</h1>
-          <div class="rating-pill">★ <span id="ui-profile-rating">4,96</span> · <span id="ui-profile-trips">1.482 corridas</span></div>
+          <h1 id="ui-profile-fullname" onclick="quickEdit('fullname', 'Nome completo')">Gabriel Silva Carneiro</h1>
+          <div class="rating-pill" onclick="quickEdit('rating', 'Avaliação')">★ <span id="ui-profile-rating">4,96</span> · <span id="ui-profile-trips" onclick="event.stopPropagation(); quickEdit('trips', 'Total de corridas')">1.482 corridas</span></div>
         </div>
       </div>
 
@@ -1208,13 +1150,12 @@
       </div>
 
       <div class="sub-card">
-        <div class="detail-row"><span class="detail-lbl">Cidade</span><span class="detail-val" id="ui-profile-city">Rio Branco - AC</span></div>
-        <div class="detail-row"><span class="detail-lbl">Tempo de parceria</span><span class="detail-val" id="ui-profile-tenure">2 anos</span></div>
+        <div class="detail-row"><span class="detail-lbl">Cidade</span><span class="detail-val" id="ui-profile-city" onclick="quickEdit('city', 'Cidade')">Rio Branco - AC</span></div>
+        <div class="detail-row"><span class="detail-lbl">Tempo de parceria</span><span class="detail-val" id="ui-profile-tenure" onclick="quickEdit('tenure', 'Tempo de parceria')">2 anos</span></div>
         <div class="detail-row"><span class="detail-lbl">Categoria ativa</span><span class="detail-val">99Moto / 99Entrega</span></div>
       </div>
     </section>
 
-    <!-- SCREEN 4: VEÍCULO -->
     <section id="screen-vehicle" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
@@ -1235,9 +1176,9 @@
           <path d="M68 44 L96 34 L132 42 L124 52 L74 52 Z" fill="#222428"/>
           <path d="M122 46 L134 24 L146 24" fill="none" stroke="#1a1b1e" stroke-width="5" stroke-linecap="round"/>
         </svg>
-        <div style="font-size:18px;font-weight:800;margin-top:4px;" id="ui-veh-model">TVS Sport 110i</div>
-        <div style="font-size:13px;color:var(--text-secondary);" id="ui-veh-color">Preta · 2024</div>
-        <div class="plate-badge">
+        <div style="font-size:18px;font-weight:800;margin-top:4px;cursor:pointer;" id="ui-veh-model" onclick="quickEditVehicle('model', 'Modelo da moto')">TVS Sport 110i</div>
+        <div style="font-size:13px;color:var(--text-secondary);cursor:pointer;" id="ui-veh-color" onclick="quickEditVehicle('color', 'Cor e ano')">Preta · 2024</div>
+        <div class="plate-badge" onclick="quickEditVehicle('plate', 'Placa')">
           <div class="plate-top">BRASIL</div>
           <div class="plate-num" id="ui-veh-plate">QWM-4E19</div>
         </div>
@@ -1250,7 +1191,6 @@
       </div>
     </section>
 
-    <!-- SCREEN 5: HISTÓRICO DE SOLICITAÇÕES -->
     <section id="screen-history" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
@@ -1263,7 +1203,6 @@
       <div class="earnings-body" id="ui-history-list"></div>
     </section>
 
-    <!-- SCREEN 6: RECOMPENSAS -->
     <section id="screen-rewards" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
@@ -1285,7 +1224,6 @@
       </div>
     </section>
 
-    <!-- SCREEN 7: CONTA 99 -->
     <section id="screen-conta99" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
@@ -1307,62 +1245,40 @@
       </div>
     </section>
 
-    <!-- SCREEN 8: 0% DE TAXA99 -->
     <section id="screen-zerotaxa" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
-          <button class="btn-back" onclick="openScreen('screen-home')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
+          <button class="btn-back" onclick="openScreen('screen-home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg></button>
           <span class="screen-title">0% de Taxa99</span>
         </div>
       </div>
-      <div class="sub-card">
-        <strong style="font-size:16px;">Pacotes de Taxa Zero</strong>
-        <p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Fique com 100% do valor das corridas nos horários de pico selecionados na sua região.</p>
-      </div>
+      <div class="sub-card"><strong style="font-size:16px;">Pacotes de Taxa Zero</strong><p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Fique com 100% do valor das corridas nos horários de pico selecionados.</p></div>
     </section>
 
-    <!-- SCREEN 9: 99 ABASTECE -->
     <section id="screen-abastece" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
-          <button class="btn-back" onclick="openScreen('screen-home')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
+          <button class="btn-back" onclick="openScreen('screen-home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg></button>
           <span class="screen-title">99 Abastece</span>
         </div>
       </div>
-      <div class="sub-card">
-        <strong style="font-size:16px;">Desconto em combustível</strong>
-        <p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Abasteça em postos parceiros em Rio Branco - AC com cashback direto na Conta99.</p>
-      </div>
+      <div class="sub-card"><strong style="font-size:16px;">Desconto em combustível</strong><p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Cashback direto na Conta99 em postos parceiros.</p></div>
     </section>
 
-    <!-- SCREEN 10: INDIQUE E GANHE -->
     <section id="screen-refer" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
-          <button class="btn-back" onclick="openScreen('screen-home')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
+          <button class="btn-back" onclick="openScreen('screen-home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg></button>
           <span class="screen-title">Indique e ganhe</span>
         </div>
       </div>
-      <div class="yellow-banner-99">
-        <div style="font-size:18px;font-weight:800;">Indique amigos motociclistas</div>
-        <div style="font-size:13px;margin-top:6px;">Ganhe bônus quando seu indicado completar as primeiras corridas.</div>
-        <div class="watermark-99">99</div>
-      </div>
+      <div class="yellow-banner-99"><div style="font-size:18px;font-weight:800;">Indique amigos motociclistas</div><div style="font-size:13px;margin-top:6px;">Ganhe bônus quando seu indicado completar as primeiras corridas.</div><div class="watermark-99">99</div></div>
     </section>
 
-    <!-- SCREEN 11: CONFIGURAÇÕES -->
     <section id="screen-settings" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
-          <button class="btn-back" onclick="openScreen('screen-home')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
+          <button class="btn-back" onclick="openScreen('screen-home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg></button>
           <span class="screen-title">Configurações</span>
         </div>
       </div>
@@ -1370,47 +1286,30 @@
         <div class="detail-row"><span class="detail-lbl">Navegação GPS</span><span class="detail-val">Google Maps / Waze</span></div>
         <div class="detail-row"><span class="detail-lbl">Receber dinheiro</span><span class="detail-val" style="color:#1e8e3e;font-weight:700;">Ativado</span></div>
         <div class="detail-row"><span class="detail-lbl">Central de Segurança</span><span class="detail-val">Configurada</span></div>
-        <div class="detail-row"><span class="detail-lbl">Versão do aplicativo</span><span class="detail-val">99 Motorista</span></div>
       </div>
     </section>
 
-    <!-- SCREEN 12: EDUCAÇÃO -->
     <section id="screen-education" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
-          <button class="btn-back" onclick="openScreen('screen-home')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
+          <button class="btn-back" onclick="openScreen('screen-home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg></button>
           <span class="screen-title">Educação</span>
         </div>
       </div>
-      <div class="sub-card">
-        <strong style="font-size:16px;">Guia do Parceiro 99Moto</strong>
-        <p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Dicas de pilotagem defensiva, manutenção preventiva e aumento de ganhos por km.</p>
-      </div>
+      <div class="sub-card"><strong style="font-size:16px;">Guia do Parceiro 99Moto</strong><p style="font-size:13.5px;color:var(--text-secondary);margin-top:6px;">Pilotagem defensiva, manutenção e ganhos por km.</p></div>
     </section>
 
-    <!-- SCREEN 13: NOTIFICAÇÕES -->
     <section id="screen-notifications" class="screen">
       <div class="top-bar">
         <div class="top-bar-left">
-          <button class="btn-back" onclick="openScreen('screen-home')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
+          <button class="btn-back" onclick="openScreen('screen-home')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg></button>
           <span class="screen-title">Notificações</span>
         </div>
       </div>
-      <div class="sub-card">
-        <strong style="font-size:14.5px;">Repasse semanal concluído</strong>
-        <p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Seus ganhos no app foram creditados na sua Conta99.</p>
-      </div>
+      <div class="sub-card"><strong style="font-size:14.5px;">Repasse semanal concluído</strong><p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Seus ganhos no app foram creditados na sua Conta99.</p></div>
     </section>
   </div>
 
-  <!-- Discrete Edit Button -->
-  <button class="edit-fab" onclick="openEditModal()">Editar Dados</button>
-
-  <!-- Date Selector Modal -->
   <div class="modal-backdrop" id="date-modal" onclick="if(event.target===this) closeDateModal()">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1421,181 +1320,19 @@
     </div>
   </div>
 
-  <!-- Data Editor Modal -->
-  <div class="modal-backdrop" id="edit-modal" onclick="if(event.target===this) closeEditModal()">
+  <div class="modal-backdrop" id="inline-edit-modal" onclick="if(event.target===this) closeInlineModal()">
     <div class="modal-sheet">
       <div class="modal-header">
-        <span class="modal-title">Editar Painel (Salvo Automático)</span>
-        <button onclick="closeEditModal()" style="border:none;background:transparent;font-size:20px;cursor:pointer;">✕</button>
+        <span class="modal-title" id="inline-edit-title">Editar</span>
+        <button onclick="closeInlineModal()" style="border:none;background:transparent;font-size:20px;cursor:pointer;">✕</button>
       </div>
-
-      <div class="form-section-title">Perfil & Métricas</div>
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Nome curto (Home)</label>
-          <input type="text" id="in-name" />
-        </div>
-        <div class="form-group">
-          <label>Nota (Estrela)</label>
-          <input type="text" id="in-rating" />
-        </div>
-        <div class="form-group full">
-          <label>Nome completo (Perfil)</label>
-          <input type="text" id="in-fullname" />
-        </div>
-        <div class="form-group">
-          <label>Taxa de Aceitação</label>
-          <input type="text" id="in-accept" />
-        </div>
-        <div class="form-group">
-          <label>Taxa de Finalização</label>
-          <input type="text" id="in-finish" />
-        </div>
-        <div class="form-group">
-          <label>Fase / Categoria</label>
-          <input type="text" id="in-phase" />
-        </div>
-        <div class="form-group">
-          <label>Notificações (Badge)</label>
-          <input type="text" id="in-notif" />
-        </div>
-        <div class="form-group full">
-          <label>Foto de Perfil (Upload)</label>
-          <input type="file" id="in-avatar" accept="image/*" />
-        </div>
-      </div>
-
-      <div class="form-section-title">Veículo</div>
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Modelo</label>
-          <input type="text" id="in-veh-model" />
-        </div>
-        <div class="form-group">
-          <label>Placa</label>
-          <input type="text" id="in-veh-plate" />
-        </div>
-        <div class="form-group full">
-          <label>Cor e Ano</label>
-          <input type="text" id="in-veh-color" />
-        </div>
-      </div>
-
-      <div class="form-section-title">Ganhos Semanais</div>
-      <div class="form-grid">
-        <div class="form-group full">
-          <label>Período Semanal</label>
-          <input type="text" id="in-w-label" />
-        </div>
-        <div class="form-group">
-          <label>Total Semanal</label>
-          <input type="text" id="in-w-total" />
-        </div>
-        <div class="form-group">
-          <label>Pago em dinheiro</label>
-          <input type="text" id="in-w-cash" />
-        </div>
-        <div class="form-group">
-          <label>Pago no app</label>
-          <input type="text" id="in-w-app" />
-        </div>
-        <div class="form-group">
-          <label>Valor da solicitação</label>
-          <input type="text" id="in-w-req" />
-        </div>
-        <div class="form-group">
-          <label>Recompensa</label>
-          <input type="text" id="in-w-reward" />
-        </div>
-        <div class="form-group">
-          <label>Gorjeta</label>
-          <input type="text" id="in-w-tip" />
-        </div>
-        <div class="form-group">
-          <label>Compensação</label>
-          <input type="text" id="in-w-comp" />
-        </div>
-        <div class="form-group">
-          <label>Outro</label>
-          <input type="text" id="in-w-other" />
-        </div>
-        <div class="form-group">
-          <label>Ganhos por km</label>
-          <input type="text" id="in-w-km" />
-        </div>
-        <div class="form-group">
-          <label>Ganhos por solicitação</label>
-          <input type="text" id="in-w-per-req" />
-        </div>
-        <div class="form-group">
-          <label>Solicitações</label>
-          <input type="text" id="in-w-count" />
-        </div>
-        <div class="form-group full">
-          <label>Barras Seg a Dom (separadas por vírgula)</label>
-          <input type="text" id="in-w-bars" placeholder="93.47, 98.24, 0, 0, 0, 0, 0" />
-        </div>
-      </div>
-
-      <div class="form-section-title">Ganhos Mensais</div>
-      <div class="form-grid">
-        <div class="form-group full">
-          <label>Mês / Ano</label>
-          <input type="text" id="in-m-label" />
-        </div>
-        <div class="form-group">
-          <label>Total Mensal</label>
-          <input type="text" id="in-m-total" />
-        </div>
-        <div class="form-group">
-          <label>Pago em dinheiro</label>
-          <input type="text" id="in-m-cash" />
-        </div>
-        <div class="form-group">
-          <label>Pago no app</label>
-          <input type="text" id="in-m-app" />
-        </div>
-        <div class="form-group">
-          <label>Valor da solicitação</label>
-          <input type="text" id="in-m-req" />
-        </div>
-        <div class="form-group">
-          <label>Recompensa</label>
-          <input type="text" id="in-m-reward" />
-        </div>
-        <div class="form-group">
-          <label>Gorjeta</label>
-          <input type="text" id="in-m-tip" />
-        </div>
-        <div class="form-group">
-          <label>Compensação</label>
-          <input type="text" id="in-m-comp" />
-        </div>
-        <div class="form-group">
-          <label>Outro</label>
-          <input type="text" id="in-m-other" />
-        </div>
-        <div class="form-group">
-          <label>Ganhos por km</label>
-          <input type="text" id="in-m-km" />
-        </div>
-        <div class="form-group">
-          <label>Ganhos por solicitação</label>
-          <input type="text" id="in-m-per-req" />
-        </div>
-        <div class="form-group">
-          <label>Solicitações</label>
-          <input type="text" id="in-m-count" />
-        </div>
-      </div>
-
-      <button class="btn-save" onclick="saveFromModal()">Salvar alterações</button>
-      <button class="btn-reset" onclick="resetDefaults()">Restaurar padrão original</button>
+      <input type="text" id="inline-edit-input" class="inline-edit-input" />
+      <button class="btn-save" onclick="confirmInlineEdit()">Salvar</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "painel_99_motorista_v2";
+    const STORAGE_KEY = "painel_99_motorista_v3";
 
     const DEFAULT_DATA = {
       name: "Gabriel",
@@ -1668,6 +1405,7 @@
     let state = loadState();
     let currentPeriod = "semanais";
     let currentCat = "corridas";
+    let pendingEditCallback = null;
 
     function loadState() {
       try {
@@ -1683,6 +1421,70 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    function openInlineModal(title, currentValue, onConfirm) {
+      pendingEditCallback = onConfirm;
+      document.getElementById("inline-edit-title").textContent = title;
+      const inp = document.getElementById("inline-edit-input");
+      inp.value = currentValue;
+      document.getElementById("inline-edit-modal").classList.add("open");
+      setTimeout(() => { inp.focus(); inp.select(); }, 50);
+    }
+
+    function closeInlineModal() {
+      pendingEditCallback = null;
+      document.getElementById("inline-edit-modal").classList.remove("open");
+    }
+
+    function confirmInlineEdit() {
+      const val = document.getElementById("inline-edit-input").value;
+      if (pendingEditCallback) pendingEditCallback(val);
+      saveState();
+      renderAll();
+      closeInlineModal();
+    }
+
+    function quickEdit(key, label) {
+      openInlineModal(label, state[key], (val) => {
+        if (val.trim() !== "") state[key] = val.trim();
+      });
+    }
+
+    function quickEditVehicle(key, label) {
+      openInlineModal(label, state.vehicle[key], (val) => {
+        if (val.trim() !== "") state.vehicle[key] = val.trim();
+      });
+    }
+
+    function quickEditPeriodField(key, label) {
+      openInlineModal(label, state[currentPeriod][key], (val) => {
+        if (val.trim() !== "") state[currentPeriod][key] = val.trim();
+      });
+    }
+
+    function quickEditBar(idx, dayLabel) {
+      const currentNum = Number(state.semanais.bars[idx] || 0);
+      openInlineModal(`Valor de ${dayLabel}`, String(currentNum), (val) => {
+        const num = parseFloat(String(val).replace(",", "."));
+        state.semanais.bars[idx] = isNaN(num) ? 0 : num;
+      });
+    }
+
+    function triggerAvatarUpload() {
+      document.getElementById("avatar-file-input").click();
+    }
+
+    document.getElementById("avatar-file-input").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        state.avatarDataUrl = evt.target.result;
+        saveState();
+        renderAll();
+      };
+      reader.readAsDataURL(file);
+    });
+
     function getAvatarMarkup() {
       if (state.avatarDataUrl) {
         return `<img src="${state.avatarDataUrl}" alt="Foto de perfil" />`;
@@ -1696,17 +1498,12 @@
             </linearGradient>
           </defs>
           <rect width="100" height="100" fill="url(#bgSky)"/>
-          <!-- Capacete segurado ao lado -->
           <circle cx="74" cy="54" r="18" fill="#18191c"/>
           <path d="M62 48 Q76 42 88 52 L85 60 Q73 56 62 56 Z" fill="#3a4556"/>
-          <!-- Corpo / Camiseta -->
           <path d="M16 100 C18 76, 62 76, 66 100 Z" fill="#1e2024"/>
-          <!-- Pescoço e Rosto -->
           <rect x="33" y="58" width="14" height="16" rx="6" fill="#c98e6b"/>
           <ellipse cx="40" cy="44" rx="14" ry="18" fill="#d69a76"/>
-          <!-- Cabelo curto -->
           <path d="M26 40 C26 24, 54 24, 54 40 C52 31, 28 31, 26 40 Z" fill="#1a1817"/>
-          <!-- Olhos, sobrancelhas e boca -->
           <path d="M31 39 Q35 37 38 39" stroke="#1a1817" stroke-width="1.8" fill="none"/>
           <path d="M42 39 Q45 37 49 39" stroke="#1a1817" stroke-width="1.8" fill="none"/>
           <circle cx="34.5" cy="42.5" r="1.6" fill="#1a1817"/>
@@ -1773,7 +1570,7 @@
           const pct = v > 0 ? Math.max(14, Math.round((v / maxVal) * 78)) : 0;
           const formatted = v.toFixed(2).replace(".", ",");
           return `
-            <div class="bar-col">
+            <div class="bar-col" onclick="quickEditBar(${idx}, '${day}')">
               <div class="bar-val">${formatted}</div>
               <div class="bar-fill ${v === 0 ? 'zero' : ''}" style="height:${pct}px"></div>
               <div class="bar-day">${day}</div>
@@ -1787,8 +1584,8 @@
 
     function renderHistory() {
       const list = document.getElementById("ui-history-list");
-      list.innerHTML = state.history.map(item => `
-        <div class="e-card" style="padding:14px 16px;">
+      list.innerHTML = state.history.map((item, i) => `
+        <div class="e-card" style="padding:14px 16px;" onclick="editHistoryItem(${i})">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:12px;color:var(--text-muted);">${item.time} · ${item.pay}</span>
             <strong style="font-size:15px;">${item.val}</strong>
@@ -1796,6 +1593,13 @@
           <div style="font-size:14px;font-weight:600;margin-top:4px;">${item.route}</div>
         </div>
       `).join("");
+    }
+
+    function editHistoryItem(idx) {
+      const item = state.history[idx];
+      openInlineModal("Valor da corrida", item.val, (val) => {
+        if (val.trim() !== "") state.history[idx].val = val.trim();
+      });
     }
 
     function openScreen(id) {
@@ -1851,121 +1655,6 @@
       saveState();
       renderEarnings();
       closeDateModal();
-    }
-
-    function openEditModal() {
-      document.getElementById("in-name").value = state.name;
-      document.getElementById("in-rating").value = state.rating;
-      document.getElementById("in-fullname").value = state.fullname;
-      document.getElementById("in-accept").value = state.acceptRate;
-      document.getElementById("in-finish").value = state.finishRate;
-      document.getElementById("in-phase").value = state.phase;
-      document.getElementById("in-notif").value = state.notifBadge;
-
-      document.getElementById("in-veh-model").value = state.vehicle.model;
-      document.getElementById("in-veh-plate").value = state.vehicle.plate;
-      document.getElementById("in-veh-color").value = state.vehicle.color;
-
-      document.getElementById("in-w-label").value = state.semanais.label;
-      document.getElementById("in-w-total").value = state.semanais.total;
-      document.getElementById("in-w-cash").value = state.semanais.cash;
-      document.getElementById("in-w-app").value = state.semanais.app;
-      document.getElementById("in-w-req").value = state.semanais.req;
-      document.getElementById("in-w-reward").value = state.semanais.reward;
-      document.getElementById("in-w-tip").value = state.semanais.tip;
-      document.getElementById("in-w-comp").value = state.semanais.comp;
-      document.getElementById("in-w-other").value = state.semanais.other;
-      document.getElementById("in-w-km").value = state.semanais.km;
-      document.getElementById("in-w-per-req").value = state.semanais.perReq;
-      document.getElementById("in-w-count").value = state.semanais.count;
-      document.getElementById("in-w-bars").value = state.semanais.bars.join(", ");
-
-      document.getElementById("in-m-label").value = state.mensais.label;
-      document.getElementById("in-m-total").value = state.mensais.total;
-      document.getElementById("in-m-cash").value = state.mensais.cash;
-      document.getElementById("in-m-app").value = state.mensais.app;
-      document.getElementById("in-m-req").value = state.mensais.req;
-      document.getElementById("in-m-reward").value = state.mensais.reward;
-      document.getElementById("in-m-tip").value = state.mensais.tip;
-      document.getElementById("in-m-comp").value = state.mensais.comp;
-      document.getElementById("in-m-other").value = state.mensais.other;
-      document.getElementById("in-m-km").value = state.mensais.km;
-      document.getElementById("in-m-per-req").value = state.mensais.perReq;
-      document.getElementById("in-m-count").value = state.mensais.count;
-
-      document.getElementById("edit-modal").classList.add("open");
-    }
-
-    function closeEditModal() {
-      document.getElementById("edit-modal").classList.remove("open");
-    }
-
-    document.getElementById("in-avatar").addEventListener("change", function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        state.avatarDataUrl = evt.target.result;
-        saveState();
-        renderAll();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function saveFromModal() {
-      state.name = document.getElementById("in-name").value.trim() || state.name;
-      state.rating = document.getElementById("in-rating").value.trim() || state.rating;
-      state.fullname = document.getElementById("in-fullname").value.trim() || state.fullname;
-      state.acceptRate = document.getElementById("in-accept").value.trim() || state.acceptRate;
-      state.finishRate = document.getElementById("in-finish").value.trim() || state.finishRate;
-      state.phase = document.getElementById("in-phase").value.trim() || state.phase;
-      state.notifBadge = document.getElementById("in-notif").value.trim() || state.notifBadge;
-
-      state.vehicle.model = document.getElementById("in-veh-model").value.trim();
-      state.vehicle.plate = document.getElementById("in-veh-plate").value.trim();
-      state.vehicle.color = document.getElementById("in-veh-color").value.trim();
-
-      state.semanais.label = document.getElementById("in-w-label").value.trim();
-      state.semanais.total = document.getElementById("in-w-total").value.trim();
-      state.semanais.cash = document.getElementById("in-w-cash").value.trim();
-      state.semanais.app = document.getElementById("in-w-app").value.trim();
-      state.semanais.req = document.getElementById("in-w-req").value.trim();
-      state.semanais.reward = document.getElementById("in-w-reward").value.trim();
-      state.semanais.tip = document.getElementById("in-w-tip").value.trim();
-      state.semanais.comp = document.getElementById("in-w-comp").value.trim();
-      state.semanais.other = document.getElementById("in-w-other").value.trim();
-      state.semanais.km = document.getElementById("in-w-km").value.trim();
-      state.semanais.perReq = document.getElementById("in-w-per-req").value.trim();
-      state.semanais.count = document.getElementById("in-w-count").value.trim();
-      const parsedBars = document.getElementById("in-w-bars").value
-        .split(",")
-        .map(x => parseFloat(x.trim().replace(",", ".")) || 0);
-      while (parsedBars.length < 7) parsedBars.push(0);
-      state.semanais.bars = parsedBars.slice(0, 7);
-
-      state.mensais.label = document.getElementById("in-m-label").value.trim();
-      state.mensais.total = document.getElementById("in-m-total").value.trim();
-      state.mensais.cash = document.getElementById("in-m-cash").value.trim();
-      state.mensais.app = document.getElementById("in-m-app").value.trim();
-      state.mensais.req = document.getElementById("in-m-req").value.trim();
-      state.mensais.reward = document.getElementById("in-m-reward").value.trim();
-      state.mensais.tip = document.getElementById("in-m-tip").value.trim();
-      state.mensais.comp = document.getElementById("in-m-comp").value.trim();
-      state.mensais.other = document.getElementById("in-m-other").value.trim();
-      state.mensais.km = document.getElementById("in-m-km").value.trim();
-      state.mensais.perReq = document.getElementById("in-m-per-req").value.trim();
-      state.mensais.count = document.getElementById("in-m-count").value.trim();
-
-      saveState();
-      renderAll();
-      closeEditModal();
-    }
-
-    function resetDefaults() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = structuredClone(DEFAULT_DATA);
-      renderAll();
-      closeEditModal();
     }
 
     if ("serviceWorker" in navigator) {

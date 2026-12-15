@@ -1,4 +1,4 @@
-const CACHE_NAME = "painel-99-motorista-v1";
+const CACHE_NAME = "painel-99-motorista-v2";
 const ASSETS = [
   "./",
   "./index.html",

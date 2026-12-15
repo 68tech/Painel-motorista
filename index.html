@@ -59,7 +59,7 @@
       display: none;
       flex-direction: column;
       flex: 1;
-      animation: fadeIn 0.16s ease-out;
+      animation: fadeIn 0.14s ease-out;
     }
 
     .screen.active {
@@ -67,7 +67,7 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0.7; transform: translateX(6px); }
+      from { opacity: 0.75; transform: translateX(4px); }
       to { opacity: 1; transform: translateX(0); }
     }
 
@@ -879,11 +879,11 @@
       </div>
 
       <div class="metrics-card">
-        <div class="metric-col" onclick="quickEdit('acceptRate', 'Taxa de Aceitação')">
+        <div class="metric-col" onclick="quickEditModeMetric('acceptRate', 'Taxa de Aceitação')">
           <div class="metric-label">Taxa de Aceitação</div>
           <div class="metric-val" id="ui-accept-rate">51%</div>
         </div>
-        <div class="metric-col" onclick="quickEdit('finishRate', 'Taxa de Finalização')">
+        <div class="metric-col" onclick="quickEditModeMetric('finishRate', 'Taxa de Finalização')">
           <div class="metric-label">Taxa de Finalização</div>
           <div class="metric-val" id="ui-finish-rate">79%</div>
         </div>
@@ -1020,18 +1020,18 @@
           <span id="ui-period-label">14 dez - 20 dez</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
         </button>
-        <button class="date-selector-btn" onclick="quickEditPeriodField('label', 'Período / Data')" title="Editar texto da data" style="font-size:12px;color:var(--text-muted);">✎</button>
+        <button class="date-selector-btn" onclick="quickEditSlotField('label', 'Período / Data')" title="Editar texto da data" style="font-size:12px;color:var(--text-muted);">✎</button>
       </div>
 
       <div class="earnings-body">
         <div class="e-card">
-          <div class="total-big" id="ui-e-total" onclick="quickEditPeriodField('total', 'Total de ganhos')">R$191,71</div>
+          <div class="total-big" id="ui-e-total" onclick="quickEditSlotField('total', 'Total de ganhos')">R$191,71</div>
           <div class="split-row">
-            <div class="split-col" onclick="quickEditPeriodField('cash', 'Ganhos pagos em dinheiro')">
+            <div class="split-col" onclick="quickEditSlotField('cash', 'Ganhos pagos em dinheiro')">
               <div class="split-val" id="ui-e-cash">R$96,34</div>
               <div class="split-lbl">Ganhos pagos em dinheiro</div>
             </div>
-            <div class="split-col" onclick="quickEditPeriodField('app', 'Ganhos pagos no app')">
+            <div class="split-col" onclick="quickEditSlotField('app', 'Ganhos pagos no app')">
               <div class="split-val" id="ui-e-app">R$95,37</div>
               <div class="split-lbl">Ganhos pagos no app</div>
             </div>
@@ -1046,23 +1046,23 @@
           <div class="card-sec-title">Detalhamento de ganhos</div>
           <div class="detail-row">
             <span class="detail-lbl">Valor da solicitação</span>
-            <span class="detail-val" onclick="quickEditPeriodField('req', 'Valor da solicitação')"><span id="ui-e-req">R$192,84</span> ›</span>
+            <span class="detail-val" onclick="quickEditSlotField('req', 'Valor da solicitação')"><span id="ui-e-req">R$192,84</span> ›</span>
           </div>
           <div class="detail-row">
             <span class="detail-lbl">Recompensa</span>
-            <span class="detail-val" onclick="quickEditPeriodField('reward', 'Recompensa')"><span id="ui-e-reward">R$6,86</span> ›</span>
+            <span class="detail-val" onclick="quickEditSlotField('reward', 'Recompensa')"><span id="ui-e-reward">R$6,86</span> ›</span>
           </div>
           <div class="detail-row">
             <span class="detail-lbl">Gorjeta</span>
-            <span class="detail-val" onclick="quickEditPeriodField('tip', 'Gorjeta')"><span id="ui-e-tip">R$0,00</span> ›</span>
+            <span class="detail-val" onclick="quickEditSlotField('tip', 'Gorjeta')"><span id="ui-e-tip">R$0,00</span> ›</span>
           </div>
           <div class="detail-row">
             <span class="detail-lbl">Compensação</span>
-            <span class="detail-val" onclick="quickEditPeriodField('comp', 'Compensação')"><span id="ui-e-comp">R$0,00</span> ›</span>
+            <span class="detail-val" onclick="quickEditSlotField('comp', 'Compensação')"><span id="ui-e-comp">R$0,00</span> ›</span>
           </div>
           <div class="detail-row">
             <span class="detail-lbl">Outro</span>
-            <span class="detail-val" onclick="quickEditPeriodField('other', 'Outro')"><span id="ui-e-other">-R$7,99</span> ›</span>
+            <span class="detail-val" onclick="quickEditSlotField('other', 'Outro')"><span id="ui-e-other">-R$7,99</span> ›</span>
           </div>
           <button class="btn-history" onclick="openScreen('screen-history')">Histórico de solicitações</button>
         </div>
@@ -1070,15 +1070,15 @@
         <div class="e-card">
           <div class="card-sec-title">Painel de ganhos</div>
           <div class="kpi-grid">
-            <div class="kpi-col" onclick="quickEditPeriodField('km', 'Ganhos por km')">
+            <div class="kpi-col" onclick="quickEditSlotField('km', 'Ganhos por km')">
               <div class="kpi-val" id="ui-e-km">R$1,19</div>
               <div class="kpi-lbl">Ganhos por km</div>
             </div>
-            <div class="kpi-col" onclick="quickEditPeriodField('perReq', 'Ganhos por solicitação')">
+            <div class="kpi-col" onclick="quickEditSlotField('perReq', 'Ganhos por solicitação')">
               <div class="kpi-val" id="ui-e-per-req">R$9,13</div>
               <div class="kpi-lbl">Ganhos por solicitação</div>
             </div>
-            <div class="kpi-col" onclick="quickEditPeriodField('count', 'Solicitações')">
+            <div class="kpi-col" onclick="quickEditSlotField('count', 'Solicitações')">
               <div class="kpi-val" id="ui-e-count">21</div>
               <div class="kpi-lbl">Solicitações</div>
             </div>
@@ -1326,23 +1326,70 @@
         <span class="modal-title" id="inline-edit-title">Editar</span>
         <button onclick="closeInlineModal()" style="border:none;background:transparent;font-size:20px;cursor:pointer;">✕</button>
       </div>
-      <input type="text" id="inline-edit-input" class="inline-edit-input" />
+      <input type="text" id="inline-edit-input" class="inline-edit-input" onkeydown="if(event.key==='Enter') confirmInlineEdit()" />
       <button class="btn-save" onclick="confirmInlineEdit()">Salvar</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "painel_99_motorista_v3";
+    const STORAGE_KEY = "painel_99_motorista_persist_v4";
+
+    function makeSlot(label, total, cash, app, req, reward, tip, comp, other, km, perReq, count, bars) {
+      return {
+        label,
+        total,
+        cash,
+        app,
+        req,
+        reward,
+        tip,
+        comp,
+        other,
+        km,
+        perReq,
+        count,
+        bars: bars || [0, 0, 0, 0, 0, 0, 0]
+      };
+    }
+
+    function buildDefaultSlots() {
+      const base = {
+        corridas: {
+          diarios: makeSlot("Hoje, 15 dez", "R$98,24", "R$51,10", "R$47,14", "R$99,10", "R$3,20", "R$0,00", "R$0,00", "-R$4,06", "R$1,24", "R$8,93", "11", [93.47, 98.24, 0, 0, 0, 0, 0]),
+          semanais: makeSlot("14 dez - 20 dez", "R$191,71", "R$96,34", "R$95,37", "R$192,84", "R$6,86", "R$0,00", "R$0,00", "-R$7,99", "R$1,19", "R$9,13", "21", [93.47, 98.24, 0, 0, 0, 0, 0]),
+          mensais: makeSlot("dez 2026", "R$1.540,20", "R$846,39", "R$693,81", "R$1.567,74", "R$6,86", "R$0,00", "R$37,51", "-R$71,91", "R$1,30", "R$8,46", "182", [93.47, 98.24, 0, 0, 0, 0, 0])
+        },
+        entregas: {
+          diarios: makeSlot("Hoje, 15 dez", "R$45,00", "R$15,00", "R$30,00", "R$46,00", "R$0,00", "R$0,00", "R$0,00", "-R$1,00", "R$1,35", "R$9,00", "5", [20, 25, 0, 0, 0, 0, 0]),
+          semanais: makeSlot("14 dez - 20 dez", "R$112,50", "R$42,00", "R$70,50", "R$114,00", "R$2,50", "R$0,00", "R$0,00", "-R$4,00", "R$1,28", "R$9,37", "12", [55, 57.5, 0, 0, 0, 0, 0]),
+          mensais: makeSlot("dez 2026", "R$620,00", "R$210,00", "R$410,00", "R$632,00", "R$10,00", "R$0,00", "R$0,00", "-R$22,00", "R$1,25", "R$8,85", "70", [55, 57.5, 0, 0, 0, 0, 0])
+        },
+        tudo: {
+          diarios: makeSlot("Hoje, 15 dez", "R$143,24", "R$66,10", "R$77,14", "R$145,10", "R$3,20", "R$0,00", "R$0,00", "-R$5,06", "R$1,27", "R$8,95", "16", [113.47, 123.24, 0, 0, 0, 0, 0]),
+          semanais: makeSlot("14 dez - 20 dez", "R$304,21", "R$138,34", "R$165,87", "R$306,84", "R$9,36", "R$0,00", "R$0,00", "-R$11,99", "R$1,22", "R$9,21", "33", [148.47, 155.74, 0, 0, 0, 0, 0]),
+          mensais: makeSlot("dez 2026", "R$2.160,20", "R$1.056,39", "R$1.103,81", "R$2.199,74", "R$16,86", "R$0,00", "R$37,51", "-R$93,91", "R$1,29", "R$8,57", "252", [148.47, 155.74, 0, 0, 0, 0, 0])
+        }
+      };
+      return {
+        corridas: JSON.parse(JSON.stringify(base)),
+        entregas: JSON.parse(JSON.stringify(base))
+      };
+    }
 
     const DEFAULT_DATA = {
+      activeHomeTab: "corridas",
+      activeCat: "corridas",
+      activePeriod: "semanais",
       name: "Gabriel",
       fullname: "Gabriel Silva Carneiro",
       rating: "4,96",
       trips: "1.482 corridas",
       city: "Rio Branco - AC",
       tenure: "2 anos",
-      acceptRate: "51%",
-      finishRate: "79%",
+      modeMetrics: {
+        corridas: { acceptRate: "51%", finishRate: "79%" },
+        entregas: { acceptRate: "64%", finishRate: "88%" }
+      },
       phase: "Moto · Fase 2",
       notifBadge: "99+",
       avatarDataUrl: "",
@@ -1351,49 +1398,7 @@
         color: "Preta · 2024",
         plate: "QWM-4E19"
       },
-      diarios: {
-        label: "Hoje, 15 dez",
-        total: "R$98,24",
-        cash: "R$51,10",
-        app: "R$47,14",
-        req: "R$99,10",
-        reward: "R$3,20",
-        tip: "R$0,00",
-        comp: "R$0,00",
-        other: "-R$4,06",
-        km: "R$1,24",
-        perReq: "R$8,93",
-        count: "11"
-      },
-      semanais: {
-        label: "14 dez - 20 dez",
-        total: "R$191,71",
-        cash: "R$96,34",
-        app: "R$95,37",
-        req: "R$192,84",
-        reward: "R$6,86",
-        tip: "R$0,00",
-        comp: "R$0,00",
-        other: "-R$7,99",
-        km: "R$1,19",
-        perReq: "R$9,13",
-        count: "21",
-        bars: [93.47, 98.24, 0, 0, 0, 0, 0]
-      },
-      mensais: {
-        label: "dez 2026",
-        total: "R$1.540,20",
-        cash: "R$846,39",
-        app: "R$693,81",
-        req: "R$1.567,74",
-        reward: "R$6,86",
-        tip: "R$0,00",
-        comp: "R$37,51",
-        other: "-R$71,91",
-        km: "R$1,30",
-        perReq: "R$8,46",
-        count: "182"
-      },
+      slots: buildDefaultSlots(),
       history: [
         { time: "Ter, 10:42", route: "Centro → Bosque", val: "R$9,80", pay: "App" },
         { time: "Ter, 10:15", route: "Estação Experimental → Aviário", val: "R$8,40", pay: "Dinheiro" },
@@ -1403,22 +1408,39 @@
     };
 
     let state = loadState();
-    let currentPeriod = "semanais";
-    let currentCat = "corridas";
     let pendingEditCallback = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_DATA);
-        return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
+        merged.modeMetrics = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA.modeMetrics)), parsed.modeMetrics || {});
+        merged.vehicle = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA.vehicle)), parsed.vehicle || {});
+        merged.slots = Object.assign(buildDefaultSlots(), parsed.slots || {});
+        return merged;
       } catch (e) {
-        return structuredClone(DEFAULT_DATA);
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
       }
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getActiveSlot() {
+      const h = state.activeHomeTab || "corridas";
+      const c = state.activeCat || "corridas";
+      const p = state.activePeriod || "semanais";
+      if (!state.slots[h]) state.slots[h] = {};
+      if (!state.slots[h][c]) state.slots[h][c] = {};
+      if (!state.slots[h][c][p]) {
+        state.slots[h][c][p] = makeSlot("14 dez - 20 dez", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "0", [0,0,0,0,0,0,0]);
+      }
+      return state.slots[h][c][p];
     }
 
     function openInlineModal(title, currentValue, onConfirm) {
@@ -1437,9 +1459,11 @@
 
     function confirmInlineEdit() {
       const val = document.getElementById("inline-edit-input").value;
-      if (pendingEditCallback) pendingEditCallback(val);
-      saveState();
-      renderAll();
+      if (pendingEditCallback) {
+        pendingEditCallback(val);
+        saveState();
+        renderAll();
+      }
       closeInlineModal();
     }
 
@@ -1449,23 +1473,34 @@
       });
     }
 
+    function quickEditModeMetric(metricKey, label) {
+      const mode = state.activeHomeTab || "corridas";
+      const currentVal = state.modeMetrics[mode][metricKey];
+      openInlineModal(label, currentVal, (val) => {
+        if (val.trim() !== "") state.modeMetrics[mode][metricKey] = val.trim();
+      });
+    }
+
     function quickEditVehicle(key, label) {
       openInlineModal(label, state.vehicle[key], (val) => {
         if (val.trim() !== "") state.vehicle[key] = val.trim();
       });
     }
 
-    function quickEditPeriodField(key, label) {
-      openInlineModal(label, state[currentPeriod][key], (val) => {
-        if (val.trim() !== "") state[currentPeriod][key] = val.trim();
+    function quickEditSlotField(key, label) {
+      const slot = getActiveSlot();
+      openInlineModal(label, slot[key], (val) => {
+        if (val.trim() !== "") slot[key] = val.trim();
       });
     }
 
     function quickEditBar(idx, dayLabel) {
-      const currentNum = Number(state.semanais.bars[idx] || 0);
+      const slot = getActiveSlot();
+      if (!Array.isArray(slot.bars)) slot.bars = [0,0,0,0,0,0,0];
+      const currentNum = Number(slot.bars[idx] || 0);
       openInlineModal(`Valor de ${dayLabel}`, String(currentNum), (val) => {
         const num = parseFloat(String(val).replace(",", "."));
-        state.semanais.bars[idx] = isNaN(num) ? 0 : num;
+        slot.bars[idx] = isNaN(num) ? 0 : num;
       });
     }
 
@@ -1514,10 +1549,25 @@
     }
 
     function renderAll() {
+      const mode = state.activeHomeTab || "corridas";
+      document.querySelectorAll("[data-home-tab]").forEach(b => {
+        b.classList.toggle("active", b.dataset.homeTab === mode);
+      });
+
+      const cat = state.activeCat || "corridas";
+      document.querySelectorAll("[data-cat]").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === cat);
+      });
+
+      const period = state.activePeriod || "semanais";
+      document.querySelectorAll("[data-period]").forEach(b => {
+        b.classList.toggle("active", b.dataset.period === period);
+      });
+
       document.getElementById("ui-driver-name").textContent = state.name;
       document.getElementById("ui-driver-rating").textContent = state.rating;
-      document.getElementById("ui-accept-rate").textContent = state.acceptRate;
-      document.getElementById("ui-finish-rate").textContent = state.finishRate;
+      document.getElementById("ui-accept-rate").textContent = state.modeMetrics[mode].acceptRate;
+      document.getElementById("ui-finish-rate").textContent = state.modeMetrics[mode].finishRate;
       document.getElementById("ui-phase-title").textContent = state.phase;
       document.getElementById("ui-notif-badge").textContent = state.notifBadge;
 
@@ -1535,16 +1585,17 @@
       document.getElementById("ui-veh-color").textContent = state.vehicle.color;
       document.getElementById("ui-veh-plate").textContent = state.vehicle.plate;
 
+      const activeSlot = getActiveSlot();
       document.getElementById("ui-rewards-phase").textContent = state.phase;
-      document.getElementById("ui-rewards-earned").textContent = state.semanais.reward;
-      document.getElementById("ui-conta-balance").textContent = state.semanais.app;
+      document.getElementById("ui-rewards-earned").textContent = activeSlot.reward;
+      document.getElementById("ui-conta-balance").textContent = activeSlot.app;
 
       renderEarnings();
       renderHistory();
     }
 
     function renderEarnings() {
-      const d = state[currentPeriod];
+      const d = getActiveSlot();
       document.getElementById("ui-period-label").textContent = d.label;
       document.getElementById("ui-e-total").textContent = d.total;
       document.getElementById("ui-e-cash").textContent = d.cash;
@@ -1559,10 +1610,10 @@
       document.getElementById("ui-e-count").textContent = d.count;
 
       const chartWrap = document.getElementById("ui-weekly-chart");
-      if (currentPeriod === "semanais") {
+      if (state.activePeriod === "semanais") {
         chartWrap.style.display = "block";
         const days = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"];
-        const bars = state.semanais.bars || [0,0,0,0,0,0,0];
+        const bars = d.bars || [0,0,0,0,0,0,0];
         const maxVal = Math.max(...bars, 1);
         const container = document.getElementById("ui-chart-bars");
         container.innerHTML = days.map((day, idx) => {
@@ -1585,62 +1636,63 @@
     function renderHistory() {
       const list = document.getElementById("ui-history-list");
       list.innerHTML = state.history.map((item, i) => `
-        <div class="e-card" style="padding:14px 16px;" onclick="editHistoryItem(${i})">
+        <div class="e-card" style="padding:14px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;color:var(--text-muted);">${item.time} · ${item.pay}</span>
-            <strong style="font-size:15px;">${item.val}</strong>
+            <span style="font-size:12px;color:var(--text-muted);cursor:pointer;" onclick="editHistoryField(${i}, 'time', 'Horário')">${item.time}</span>
+            <span style="font-size:12px;color:var(--text-muted);cursor:pointer;" onclick="editHistoryField(${i}, 'pay', 'Pagamento')">· ${item.pay}</span>
+            <strong style="font-size:15px;cursor:pointer;" onclick="editHistoryField(${i}, 'val', 'Valor da corrida')">${item.val}</strong>
           </div>
-          <div style="font-size:14px;font-weight:600;margin-top:4px;">${item.route}</div>
+          <div style="font-size:14px;font-weight:600;margin-top:4px;cursor:pointer;" onclick="editHistoryField(${i}, 'route', 'Trajeto')">${item.route}</div>
         </div>
       `).join("");
     }
 
-    function editHistoryItem(idx) {
+    function editHistoryField(idx, field, label) {
       const item = state.history[idx];
-      openInlineModal("Valor da corrida", item.val, (val) => {
-        if (val.trim() !== "") state.history[idx].val = val.trim();
+      openInlineModal(label, item[field], (val) => {
+        if (val.trim() !== "") state.history[idx][field] = val.trim();
       });
     }
 
     function openScreen(id) {
+      saveState();
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       window.scrollTo(0, 0);
     }
 
     function switchHomeTab(tab) {
-      document.querySelectorAll("[data-home-tab]").forEach(b => {
-        b.classList.toggle("active", b.dataset.homeTab === tab);
-      });
+      state.activeHomeTab = tab;
+      saveState();
+      renderAll();
     }
 
     function switchEarningsCat(cat) {
-      currentCat = cat;
-      document.querySelectorAll("[data-cat]").forEach(b => {
-        b.classList.toggle("active", b.dataset.cat === cat);
-      });
+      state.activeCat = cat;
+      saveState();
+      renderAll();
     }
 
     function switchPeriod(period) {
-      currentPeriod = period;
-      document.querySelectorAll("[data-period]").forEach(b => {
-        b.classList.toggle("active", b.dataset.period === period);
-      });
-      renderEarnings();
+      state.activePeriod = period;
+      saveState();
+      renderAll();
     }
 
     function openDateModal() {
-      const options = currentPeriod === "mensais"
+      const period = state.activePeriod;
+      const slot = getActiveSlot();
+      const options = period === "mensais"
         ? ["dez 2026", "nov 2026", "out 2026", "set 2026"]
-        : currentPeriod === "semanais"
+        : period === "semanais"
           ? ["14 dez - 20 dez", "07 dez - 13 dez", "30 nov - 06 dez", "23 nov - 29 nov"]
           : ["Hoje, 15 dez", "Seg, 14 dez", "Dom, 13 dez", "Sáb, 12 dez"];
 
       const list = document.getElementById("date-options-list");
       list.innerHTML = options.map(opt => `
-        <button class="date-option ${state[currentPeriod].label === opt ? 'selected' : ''}" onclick="selectDateOption('${opt}')">
+        <button class="date-option ${slot.label === opt ? 'selected' : ''}" onclick="selectDateOption('${opt}')">
           <span>${opt}</span>
-          <span>${state[currentPeriod].label === opt ? '✓' : ''}</span>
+          <span>${slot.label === opt ? '✓' : ''}</span>
         </button>
       `).join("");
       document.getElementById("date-modal").classList.add("open");
@@ -1651,11 +1703,16 @@
     }
 
     function selectDateOption(val) {
-      state[currentPeriod].label = val;
+      getActiveSlot().label = val;
       saveState();
       renderEarnings();
       closeDateModal();
     }
+
+    window.addEventListener("beforeunload", saveState);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") saveState();
+    });
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

@@ -1332,7 +1332,13 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "painel_99_motorista_persist_v4";
+    const STORAGE_KEY = "painel_99_motorista_persist_v5";
+
+    const PERIOD_DATE_OPTIONS = {
+      mensais: ["dez 2026", "nov 2026", "out 2026", "set 2026"],
+      semanais: ["14 dez - 20 dez", "07 dez - 13 dez", "30 nov - 06 dez", "23 nov - 29 nov"],
+      diarios: ["Hoje, 15 dez", "Seg, 14 dez", "Dom, 13 dez", "Sáb, 12 dez"]
+    };
 
     function makeSlot(label, total, cash, app, req, reward, tip, comp, other, km, perReq, count, bars) {
       return {
@@ -1352,27 +1358,133 @@
       };
     }
 
+    function buildMonthMap(baseDez, isCorridas) {
+      const multNov = isCorridas ? 0.88 : 0.82;
+      const multOut = isCorridas ? 0.76 : 0.70;
+      const multSet = isCorridas ? 0.68 : 0.62;
+
+      function fmtBRL(num) {
+        const neg = num < 0;
+        const abs = Math.abs(num);
+        const parts = abs.toFixed(2).split(".");
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return (neg ? "-R$" : "R$") + parts.join(",");
+      }
+
+      function parseBRL(str) {
+        const neg = String(str).trim().startsWith("-");
+        const clean = String(str).replace(/[^0-9,]/g, "").replace(",", ".");
+        const v = parseFloat(clean) || 0;
+        return neg ? -v : v;
+      }
+
+      function scaleSlot(label, mult) {
+        const t = parseBRL(baseDez.total) * mult;
+        const c = parseBRL(baseDez.cash) * mult;
+        const a = parseBRL(baseDez.app) * mult;
+        const r = parseBRL(baseDez.req) * mult;
+        const rw = parseBRL(baseDez.reward) * mult;
+        const tip = parseBRL(baseDez.tip) * mult;
+        const comp = parseBRL(baseDez.comp) * mult;
+        const oth = parseBRL(baseDez.other) * mult;
+        const kmVal = parseBRL(baseDez.km) * (0.94 + mult * 0.08);
+        const cnt = Math.max(1, Math.round((parseInt(baseDez.count, 10) || 10) * mult));
+        const per = t / cnt;
+        const scaledBars = (baseDez.bars || [0,0,0,0,0,0,0]).map(b => Number((Number(b || 0) * mult).toFixed(2)));
+        return makeSlot(
+          label,
+          fmtBRL(t),
+          fmtBRL(c),
+          fmtBRL(a),
+          fmtBRL(r),
+          fmtBRL(rw),
+          fmtBRL(tip),
+          fmtBRL(comp),
+          fmtBRL(oth),
+          fmtBRL(kmVal),
+          fmtBRL(per),
+          String(cnt),
+          scaledBars
+        );
+      }
+
+      return {
+        "dez 2026": Object.assign({}, baseDez, { label: "dez 2026" }),
+        "nov 2026": scaleSlot("nov 2026", multNov),
+        "out 2026": scaleSlot("out 2026", multOut),
+        "set 2026": scaleSlot("set 2026", multSet)
+      };
+    }
+
+    function buildWeekMap(baseSem) {
+      return {
+        "14 dez - 20 dez": Object.assign({}, baseSem, { label: "14 dez - 20 dez" }),
+        "07 dez - 13 dez": makeSlot("07 dez - 13 dez", "R$248,90", "R$118,40", "R$130,50", "R$252,00", "R$8,00", "R$0,00", "R$0,00", "-R$11,10", "R$1,25", "R$9,22", "27", [32.00, 41.50, 28.40, 39.00, 45.00, 36.00, 27.00]),
+        "30 nov - 06 dez": makeSlot("30 nov - 06 dez", "R$215,40", "R$102,00", "R$113,40", "R$218,00", "R$5,00", "R$0,00", "R$0,00", "-R$7,60", "R$1,18", "R$8,97", "24", [25.00, 34.40, 30.00, 31.00, 38.00, 32.00, 25.00]),
+        "23 nov - 29 nov": makeSlot("23 nov - 29 nov", "R$176,80", "R$84,20", "R$92,60", "R$179,00", "R$4,00", "R$0,00", "R$0,00", "-R$6,20", "R$1,15", "R$8,84", "20", [20.00, 28.80, 24.00, 26.00, 32.00, 26.00, 20.00])
+      };
+    }
+
+    function buildDayMap(baseDia) {
+      return {
+        "Hoje, 15 dez": Object.assign({}, baseDia, { label: "Hoje, 15 dez" }),
+        "Seg, 14 dez": makeSlot("Seg, 14 dez", "R$93,47", "R$45,24", "R$48,23", "R$93,74", "R$3,66", "R$0,00", "R$0,00", "-R$3,93", "R$1,16", "R$9,35", "10", [93.47, 0, 0, 0, 0, 0, 0]),
+        "Dom, 13 dez": makeSlot("Dom, 13 dez", "R$84,10", "R$39,00", "R$45,10", "R$85,00", "R$2,00", "R$0,00", "R$0,00", "-R$2,90", "R$1,21", "R$9,34", "9", [0, 0, 0, 0, 0, 0, 84.10]),
+        "Sáb, 12 dez": makeSlot("Sáb, 12 dez", "R$112,60", "R$54,60", "R$58,00", "R$114,00", "R$4,50", "R$0,00", "R$0,00", "-R$5,90", "R$1,32", "R$9,38", "12", [0, 0, 0, 0, 0, 112.60, 0])
+      };
+    }
+
     function buildDefaultSlots() {
-      const base = {
+      const cDia = makeSlot("Hoje, 15 dez", "R$98,24", "R$51,10", "R$47,14", "R$99,10", "R$3,20", "R$0,00", "R$0,00", "-R$4,06", "R$1,24", "R$8,93", "11", [93.47, 98.24, 0, 0, 0, 0, 0]);
+      const cSem = makeSlot("14 dez - 20 dez", "R$191,71", "R$96,34", "R$95,37", "R$192,84", "R$6,86", "R$0,00", "R$0,00", "-R$7,99", "R$1,19", "R$9,13", "21", [93.47, 98.24, 0, 0, 0, 0, 0]);
+      const cMes = makeSlot("dez 2026", "R$1.540,20", "R$846,39", "R$693,81", "R$1.567,74", "R$6,86", "R$0,00", "R$37,51", "-R$71,91", "R$1,30", "R$8,46", "182", [93.47, 98.24, 0, 0, 0, 0, 0]);
+
+      const eDia = makeSlot("Hoje, 15 dez", "R$45,00", "R$15,00", "R$30,00", "R$46,00", "R$0,00", "R$0,00", "R$0,00", "-R$1,00", "R$1,35", "R$9,00", "5", [20, 25, 0, 0, 0, 0, 0]);
+      const eSem = makeSlot("14 dez - 20 dez", "R$112,50", "R$42,00", "R$70,50", "R$114,00", "R$2,50", "R$0,00", "R$0,00", "-R$4,00", "R$1,28", "R$9,37", "12", [55, 57.5, 0, 0, 0, 0, 0]);
+      const eMes = makeSlot("dez 2026", "R$620,00", "R$210,00", "R$410,00", "R$632,00", "R$10,00", "R$0,00", "R$0,00", "-R$22,00", "R$1,25", "R$8,85", "70", [55, 57.5, 0, 0, 0, 0, 0]);
+
+      const tDia = makeSlot("Hoje, 15 dez", "R$143,24", "R$66,10", "R$77,14", "R$145,10", "R$3,20", "R$0,00", "R$0,00", "-R$5,06", "R$1,27", "R$8,95", "16", [113.47, 123.24, 0, 0, 0, 0, 0]);
+      const tSem = makeSlot("14 dez - 20 dez", "R$304,21", "R$138,34", "R$165,87", "R$306,84", "R$9,36", "R$0,00", "R$0,00", "-R$11,99", "R$1,22", "R$9,21", "33", [148.47, 155.74, 0, 0, 0, 0, 0]);
+      const tMes = makeSlot("dez 2026", "R$2.160,20", "R$1.056,39", "R$1.103,81", "R$2.199,74", "R$16,86", "R$0,00", "R$37,51", "-R$93,91", "R$1,29", "R$8,57", "252", [148.47, 155.74, 0, 0, 0, 0, 0]);
+
+      const singleMode = {
         corridas: {
-          diarios: makeSlot("Hoje, 15 dez", "R$98,24", "R$51,10", "R$47,14", "R$99,10", "R$3,20", "R$0,00", "R$0,00", "-R$4,06", "R$1,24", "R$8,93", "11", [93.47, 98.24, 0, 0, 0, 0, 0]),
-          semanais: makeSlot("14 dez - 20 dez", "R$191,71", "R$96,34", "R$95,37", "R$192,84", "R$6,86", "R$0,00", "R$0,00", "-R$7,99", "R$1,19", "R$9,13", "21", [93.47, 98.24, 0, 0, 0, 0, 0]),
-          mensais: makeSlot("dez 2026", "R$1.540,20", "R$846,39", "R$693,81", "R$1.567,74", "R$6,86", "R$0,00", "R$37,51", "-R$71,91", "R$1,30", "R$8,46", "182", [93.47, 98.24, 0, 0, 0, 0, 0])
+          diarios: buildDayMap(cDia),
+          semanais: buildWeekMap(cSem),
+          mensais: buildMonthMap(cMes, true)
         },
         entregas: {
-          diarios: makeSlot("Hoje, 15 dez", "R$45,00", "R$15,00", "R$30,00", "R$46,00", "R$0,00", "R$0,00", "R$0,00", "-R$1,00", "R$1,35", "R$9,00", "5", [20, 25, 0, 0, 0, 0, 0]),
-          semanais: makeSlot("14 dez - 20 dez", "R$112,50", "R$42,00", "R$70,50", "R$114,00", "R$2,50", "R$0,00", "R$0,00", "-R$4,00", "R$1,28", "R$9,37", "12", [55, 57.5, 0, 0, 0, 0, 0]),
-          mensais: makeSlot("dez 2026", "R$620,00", "R$210,00", "R$410,00", "R$632,00", "R$10,00", "R$0,00", "R$0,00", "-R$22,00", "R$1,25", "R$8,85", "70", [55, 57.5, 0, 0, 0, 0, 0])
+          diarios: buildDayMap(eDia),
+          semanais: buildWeekMap(eSem),
+          mensais: buildMonthMap(eMes, false)
         },
         tudo: {
-          diarios: makeSlot("Hoje, 15 dez", "R$143,24", "R$66,10", "R$77,14", "R$145,10", "R$3,20", "R$0,00", "R$0,00", "-R$5,06", "R$1,27", "R$8,95", "16", [113.47, 123.24, 0, 0, 0, 0, 0]),
-          semanais: makeSlot("14 dez - 20 dez", "R$304,21", "R$138,34", "R$165,87", "R$306,84", "R$9,36", "R$0,00", "R$0,00", "-R$11,99", "R$1,22", "R$9,21", "33", [148.47, 155.74, 0, 0, 0, 0, 0]),
-          mensais: makeSlot("dez 2026", "R$2.160,20", "R$1.056,39", "R$1.103,81", "R$2.199,74", "R$16,86", "R$0,00", "R$37,51", "-R$93,91", "R$1,29", "R$8,57", "252", [148.47, 155.74, 0, 0, 0, 0, 0])
+          diarios: buildDayMap(tDia),
+          semanais: buildWeekMap(tSem),
+          mensais: buildMonthMap(tMes, true)
         }
       };
+
       return {
-        corridas: JSON.parse(JSON.stringify(base)),
-        entregas: JSON.parse(JSON.stringify(base))
+        corridas: JSON.parse(JSON.stringify(singleMode)),
+        entregas: JSON.parse(JSON.stringify(singleMode))
+      };
+    }
+
+    function buildDefaultSelectedDates() {
+      const single = {
+        diarios: "Hoje, 15 dez",
+        semanais: "14 dez - 20 dez",
+        mensais: "dez 2026"
+      };
+      const perCat = {
+        corridas: JSON.parse(JSON.stringify(single)),
+        entregas: JSON.parse(JSON.stringify(single)),
+        tudo: JSON.parse(JSON.stringify(single))
+      };
+      return {
+        corridas: JSON.parse(JSON.stringify(perCat)),
+        entregas: JSON.parse(JSON.stringify(perCat))
       };
     }
 
@@ -1380,6 +1492,7 @@
       activeHomeTab: "corridas",
       activeCat: "corridas",
       activePeriod: "semanais",
+      selectedDates: buildDefaultSelectedDates(),
       name: "Gabriel",
       fullname: "Gabriel Silva Carneiro",
       rating: "4,96",
@@ -1419,6 +1532,7 @@
         merged.modeMetrics = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA.modeMetrics)), parsed.modeMetrics || {});
         merged.vehicle = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA.vehicle)), parsed.vehicle || {});
         merged.slots = Object.assign(buildDefaultSlots(), parsed.slots || {});
+        merged.selectedDates = Object.assign(buildDefaultSelectedDates(), parsed.selectedDates || {});
         return merged;
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -1431,16 +1545,30 @@
       } catch (e) {}
     }
 
+    function getCurrentDateKey() {
+      const h = state.activeHomeTab || "corridas";
+      const c = state.activeCat || "corridas";
+      const p = state.activePeriod || "semanais";
+      if (!state.selectedDates[h]) state.selectedDates[h] = {};
+      if (!state.selectedDates[h][c]) state.selectedDates[h][c] = {};
+      if (!state.selectedDates[h][c][p]) {
+        state.selectedDates[h][c][p] = PERIOD_DATE_OPTIONS[p][0];
+      }
+      return state.selectedDates[h][c][p];
+    }
+
     function getActiveSlot() {
       const h = state.activeHomeTab || "corridas";
       const c = state.activeCat || "corridas";
       const p = state.activePeriod || "semanais";
+      const dateKey = getCurrentDateKey();
       if (!state.slots[h]) state.slots[h] = {};
       if (!state.slots[h][c]) state.slots[h][c] = {};
-      if (!state.slots[h][c][p]) {
-        state.slots[h][c][p] = makeSlot("14 dez - 20 dez", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "0", [0,0,0,0,0,0,0]);
+      if (!state.slots[h][c][p]) state.slots[h][c][p] = {};
+      if (!state.slots[h][c][p][dateKey]) {
+        state.slots[h][c][p][dateKey] = makeSlot(dateKey, "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "R$0,00", "0", [0,0,0,0,0,0,0]);
       }
-      return state.slots[h][c][p];
+      return state.slots[h][c][p][dateKey];
     }
 
     function openInlineModal(title, currentValue, onConfirm) {
@@ -1680,21 +1808,27 @@
     }
 
     function openDateModal() {
-      const period = state.activePeriod;
-      const slot = getActiveSlot();
-      const options = period === "mensais"
-        ? ["dez 2026", "nov 2026", "out 2026", "set 2026"]
-        : period === "semanais"
-          ? ["14 dez - 20 dez", "07 dez - 13 dez", "30 nov - 06 dez", "23 nov - 29 nov"]
-          : ["Hoje, 15 dez", "Seg, 14 dez", "Dom, 13 dez", "Sáb, 12 dez"];
+      const period = state.activePeriod || "semanais";
+      const h = state.activeHomeTab || "corridas";
+      const c = state.activeCat || "corridas";
+      const currentKey = getCurrentDateKey();
+      const customKeys = Object.keys((state.slots[h] && state.slots[h][c] && state.slots[h][c][period]) || {});
+      const options = Array.from(new Set([...(PERIOD_DATE_OPTIONS[period] || []), ...customKeys]));
 
       const list = document.getElementById("date-options-list");
-      list.innerHTML = options.map(opt => `
-        <button class="date-option ${slot.label === opt ? 'selected' : ''}" onclick="selectDateOption('${opt}')">
-          <span>${opt}</span>
-          <span>${slot.label === opt ? '✓' : ''}</span>
-        </button>
-      `).join("");
+      list.innerHTML = options.map(opt => {
+        const slotObj = state.slots[h][c][period][opt];
+        const preview = slotObj ? slotObj.total : "";
+        return `
+          <button class="date-option ${currentKey === opt ? 'selected' : ''}" onclick="selectDateOption('${opt.replace(/'/g, "\'")}')">
+            <span>${opt}</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12.5px;color:var(--text-secondary);">${preview}</span>
+              <span>${currentKey === opt ? '✓' : ''}</span>
+            </span>
+          </button>
+        `;
+      }).join("");
       document.getElementById("date-modal").classList.add("open");
     }
 
@@ -1703,9 +1837,16 @@
     }
 
     function selectDateOption(val) {
-      getActiveSlot().label = val;
+      const h = state.activeHomeTab || "corridas";
+      const c = state.activeCat || "corridas";
+      const p = state.activePeriod || "semanais";
+      if (!state.selectedDates[h]) state.selectedDates[h] = {};
+      if (!state.selectedDates[h][c]) state.selectedDates[h][c] = {};
+      state.selectedDates[h][c][p] = val;
+      const slot = getActiveSlot();
+      if (!slot.label) slot.label = val;
       saveState();
-      renderEarnings();
+      renderAll();
       closeDateModal();
     }
 
